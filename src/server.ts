@@ -33,7 +33,8 @@ const allowedOrigins = [
   'http://localhost:5173', // tu frontend Vite (si aplica)
   'http://localhost:5678', // n8n local
   'http://localhost:4000', // tu backend (útil si haces llamadas a sí mismo)
-  'https://rest-apis-typescript-3wuw.onrender.com'
+  'https://rest-apis-typescript-3wuw.onrender.com',
+  'https://rest-apis-typescript-frontend-eta-eight.vercel.app'
 ];
 
 const corsOptions: CorsOptions = {
