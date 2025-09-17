@@ -28,15 +28,26 @@ const server = express();
 
 // [Permitir las conexiones]
 
-const corsOptions : CorsOptions = {
-  origin : function(origin, callback) {
-    if(origin === process.env.FRONTEND_URL){
-      callback(null, true)
-    }else{
-      callback(new Error('Error de CORS'))
+// Lista de orígenes permitidos
+const allowedOrigins = [
+  'http://localhost:5173', // tu frontend Vite (si aplica)
+  'http://localhost:5678', // n8n local
+  'http://localhost:4000', // tu backend (útil si haces llamadas a sí mismo)
+  'https://rest-apis-typescript-3wuw.onrender.com'
+];
+
+const corsOptions: CorsOptions = {
+  origin: function (origin, callback) {
+    // Permitir peticiones sin origin (como Postman, curl)
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      console.log('❌ CORS bloqueado para:', origin);
+      callback(new Error('Error de CORS'));
     }
-  }
-}
+  },
+  credentials: true,
+};
 
 server.use(cors(corsOptions))
 
